@@ -1,0 +1,12 @@
+{% schema %}
+{
+  "name": "Flash Sale Timer",
+  "target": "section",
+  "settings": []
+}
+{% endschema %}
+
+{% if template.name == 'product' %}
+  <div id="app"></div>
+  <script src="{{ 'timer.js' | asset_url }}" defer></script>
+{% endif %}

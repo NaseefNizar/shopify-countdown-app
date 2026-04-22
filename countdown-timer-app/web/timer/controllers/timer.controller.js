@@ -43,6 +43,7 @@ export const createTimer = async (req, res) => {
 };
 
 export const getTimers = async (req, res) => {
+
   try {
     const timers = await Timer.find({ shop: res.locals.shopify.session.shop });
     res.json(timers);

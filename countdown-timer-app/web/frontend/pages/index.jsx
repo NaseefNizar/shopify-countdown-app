@@ -9,6 +9,7 @@ import {
   Heading,
   Button,
   Stack,
+  Card,
 } from "@shopify/polaris";
 import { TitleBar } from "@shopify/app-bridge-react";
 
@@ -44,19 +45,20 @@ export default function HomePage() {
   }, [fetchTimers]);
 
   const formatDate = (value) => {
-    if (!value) return "N/A";
     const parsedDate = new Date(value);
     if (Number.isNaN(parsedDate.getTime())) return "N/A";
-    return parsedDate.toLocaleDateString();
+    return parsedDate.toLocaleDateString() + " " + parsedDate.toLocaleTimeString();
   };
 
   return (
-    <Page fullWidth>
+    <Page fullWidth gap="400">
       <TitleBar title="Countdown Timers" />
-      <Stack alignment="center" distribution="equalSpacing">  
+      <s-stack direction="inline" justifyContent="space-between" padding='base'>
         <Heading>Countdown Timer Manager</Heading>
-        <Button variant="primary" onClick={() => navigate("/timers/new")}>Add Timer</Button>
-      </Stack>
+        <s-button variant="primary" onClick={() => navigate("/timers/new")}>
+          Add Timer
+        </s-button>
+      </s-stack>
       <Layout>
         <Layout.Section>
           {isLoading ? (
@@ -103,49 +105,45 @@ export default function HomePage() {
 
           {!isLoading && !error
             ? timers.map((timer) => (
-                <Box
+                <s-box
                   key={timer._id}
-                  background="bg-surface"
-                  borderColor="border"
-                  borderRadius="300"
-                  borderWidth="025"
-                  padding="400"
+                  padding="base"
+                  background="base"
+                  borderWidth="base"
+                  borderColor="base"
+                  borderRadius="base"
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Text as="h2" variant="headingMd">
-                      {timer.timerName}
-                    </Text>
-                    <Text as="span" variant="bodySm">
-                      {timer.status}
-                    </Text>
-                  </div>
+                  <Box margin="400">
+                    <Box
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Text as="h2" variant="headingMd">
+                        {timer.timerName}
+                      </Text>
+                      <Text as="span" variant="bodySm">
+                        {timer.status}
+                      </Text>
+                    </Box>
 
-                  <div style={{ marginTop: "12px" }}>
-                    <Text as="p" variant="bodyMd">
-                      {timer.promotionDescription || "No promotion text"}
-                    </Text>
-                  </div>
+                    <Box style={{ marginTop: "12px" }}>
+                      <Text as="p" variant="bodyMd">
+                        {timer.promotionDescription || "No promotion text"}
+                      </Text>
+                    </Box>
 
-                  <div style={{ marginTop: "12px" }}>
-                    <Text as="p" variant="bodySm">
-                      Start: {formatDate(timer.startDate)} {timer.startTime} |
-                      End: {formatDate(timer.endDate)} {timer.endTime}
-                    </Text>
-                    <Text as="p" variant="bodySm">
-                      Position: {timer.timerPosition} | Size: {timer.timerSize}
-                    </Text>
-                    <Text as="p" variant="bodySm">
-                      Target: {timer.targetType} ({timer.targetIds?.length || 0}{" "}
-                      selected)
-                    </Text>
-                  </div>
-                </Box>
+                    <Box style={{ marginTop: "12px" }}>
+                      <Text as="p" variant="bodySm">
+                        Start: {formatDate(timer.startTime)} |
+                        End: {formatDate(timer.endTime)}
+                      </Text>
+                      
+                    </Box>
+                  </Box>
+                </s-box>
               ))
             : null}
         </Layout.Section>

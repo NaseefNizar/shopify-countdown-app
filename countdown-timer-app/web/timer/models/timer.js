@@ -14,24 +14,24 @@ const timerSchema = new mongoose.Schema(
       trim: true,
     },
 
-    startDate: {
-      type: Date,
-      required: true,
-    },
+    // startDate: {
+    //   type: Date,
+    //   required: true,
+    // },
 
     startTime: {
-      type: String,
-      required: true, // format: "HH:mm"
-    },
-
-    endDate: {
       type: Date,
       required: true,
     },
 
+    // endDate: {
+    //   type: Date,
+    //   required: true,
+    // },
+
     endTime: {
-      type: String,
-      required: true, // format: "HH:mm"
+      type: Date,
+      required: true,
     },
 
     promotionDescription: {
@@ -51,12 +51,6 @@ const timerSchema = new mongoose.Schema(
       default: "TOP",
     },
 
-    status: {
-      type: String,
-      enum: ["ACTIVE", "SCHEDULED", "EXPIRED"],
-      default: "ACTIVE",
-    },
-
     urgencyNotification: {
       type: Boolean,
       default: false,
@@ -66,6 +60,8 @@ const timerSchema = new mongoose.Schema(
       type: String,
       default: "#ff0000",
     },
+
+    impressions: { type: Number, default: 0 },
 
     targetType: {
       type: String,

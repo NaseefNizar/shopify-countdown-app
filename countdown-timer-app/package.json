@@ -12,8 +12,10 @@
     "deploy": "shopify app deploy"
   },
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "mongoose": "^9.4.1"
+    "mongoose": "^9.4.1",
+    "preact": "^10.29.1"
   },
   "author": "naseefnizar",
   "private": true,

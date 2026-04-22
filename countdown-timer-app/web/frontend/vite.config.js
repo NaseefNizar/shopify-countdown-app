@@ -57,6 +57,8 @@ export default defineConfig({
     proxy: {
       "^/(\\?.*)?$": proxyOptions,
       "^/api(/|(\\?.*)?$)": proxyOptions,
+      "^/test(/|(\\?.*)?$)": proxyOptions,  // Add this
+  "^/timer(/|(\\?.*)?$)": proxyOptions, // Add this
     },
   },
 });
