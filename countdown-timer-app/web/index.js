@@ -12,6 +12,7 @@ import productCreator from "./product-creator.js";
 import PrivacyWebhookHandlers from "./privacy.js";
 import { connectDB } from "./db.js";
 import timerRoutes from "./timer/routes/timer.routes.js";
+import storefrontRoutes from "./storefront/routes/storefront.routes.js";
 import timer from "./timer/models/timer.js";
 
 const PORT = parseInt(
@@ -25,96 +26,9 @@ const STATIC_PATH =
     : `${process.cwd()}/frontend/`;
 
 const app = express();
+app.use(express.json());
 
-app.get("/test", (req, res) => {
-  console.log("TEST API HIT");
-
-  res.json({
-    success: true,
-    message: "API is working 🚀",
-    time: new Date(),
-  });
-});
-
-// app.get("/test/timer", async (req, res) => {
-//   try {
-//     const { productId, collectionId, shop } = req.query;
-
-//     if (!shop) {
-//       return res.status(400).json({ error: "Missing shop" });
-//     }
-
-//     const now = new Date();
-
-//     const timers = await timer.find({
-//       shop,
-//       startTime: { $lte: now },
-//       endTime: { $gte: now },
-//     });
-//     let matchedTimer = null;
-
-//     // 🥇 PRIORITY 1: SPECIFIC PRODUCT
-//     if (productId) {
-//       matchedTimer = timers.find(
-//         (t) =>
-//           t.targetType === "SPECIFIC_PRODUCTS" &&
-//           t.targetIds.includes(productId),
-//       );
-//     }
-
-//     // 🥈 PRIORITY 2: COLLECTION
-//     if (!matchedTimer && collectionId) {
-//       const collectionsArray = collectionId.split(",");
-
-//       matchedTimer = timers.find(
-//         (t) =>
-//           t.targetType === "SPECIFIC_COLLECTIONS" &&
-//           t.targetIds.some((id) => collectionsArray.includes(id)),
-//       );
-//     }
-
-//     // 🥉 PRIORITY 3: ALL PRODUCTS
-//     if (!matchedTimer) {
-//       matchedTimer = timers.find((t) => t.targetType === "ALL_PRODUCTS");
-//     }
-
-//     // ❌ No matching timer
-//     if (!matchedTimer) {
-//       return res.json(null);
-//     }
-
-//     // ✅ Convert to Date objects
-//     const startAt = new Date(matchedTimer.startTime);
-//     const endAt = new Date(matchedTimer.endTime);
-
-//     // ❌ Not started yet
-//     if (now < startAt) {
-//       return res.json(null);
-//     }
-
-//     // ❌ Expired
-//     if (now > endAt) {
-//       return res.json(null);
-//     }
-
-//     // ✅ Final response
-//     return res.json({
-//       id: matchedTimer._id,
-//       text: matchedTimer.promotionDescription,
-//       color: matchedTimer.color,
-//       startAt,
-//       endAt,
-//       timerSize: matchedTimer.timerSize,
-//       timerPosition: matchedTimer.timerPosition,
-//       urgencyNotification: matchedTimer.urgencyNotification,
-//     });
-//   } catch (error) {
-//     console.error("Timer API error:", error);
-//     return res.status(500).json({ error: "Server error" });
-//   }
-// });
-// Set up Shopify authentication and webhook handling
-
+// app.use("/test/timer", storefrontRoutes);
 
 app.get("/test/timer", async (req, res) => {
   try {
@@ -145,8 +59,8 @@ app.get("/test/timer", async (req, res) => {
 
     // 🧠 Priority map
     const priorityOrder = {
-      ALL_PRODUCTS: 1,
-      SPECIFIC_PRODUCTS: 2,
+      SPECIFIC_PRODUCTS: 1,
+      ALL_PRODUCTS: 2,
       SPECIFIC_COLLECTIONS: 3,
     };
 
@@ -188,6 +102,7 @@ app.get("/test/timer", async (req, res) => {
     // ✅ Response
     return res.json({
       id: matchedTimer._id,
+      timerName: matchedTimer.timerName,
       text: matchedTimer.promotionDescription,
       color: matchedTimer.color,
       startAt: matchedTimer.startTime,
@@ -202,7 +117,15 @@ app.get("/test/timer", async (req, res) => {
   }
 });
 
+app.post("/test/timer/impression", async (req, res) => {
+  const { timerId } = req.body;
 
+  await timer.findByIdAndUpdate(timerId, {
+    $inc: { impressions: 1 },
+  });
+
+  res.sendStatus(200);
+});
 
 app.get(shopify.config.auth.path, shopify.auth.begin());
 app.get(
